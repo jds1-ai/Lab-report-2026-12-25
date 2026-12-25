@@ -1,0 +1,24 @@
+---
+title: "Lab-report-2026-12-25"
+subtitle: "Public Shared Lab Notes & Multi-Engine Inference Benchmarks"
+---
+
+Welcome to **`Lab-report-2026-12-25`** — three days of verified multi-engine inference engineering, memory-upgrade qualification, repeatability and tool-call investigations, and upstream hardware receipts from **`jds1-ai`** (`2026-12-22T13:13:00Z`–`2026-12-25T13:52:00Z` UTC).
+
+## Latest Report
+
+- **[Multi-Engine Lab Coverage Update: Intel Arc (`b-line` v1.4.5–v1.5.5, `xe-serve` PRs `#409`/`#432`/`#457`, `Strata` v0.2.41 SYCL & Tool-Call Wording), NVIDIA (`Basalt` v0.11.0–`main`, `Strata` v0.2.41 + W8A8, `llama.cpp` `868803eb5`), `2× DGX Spark` `DSV41 v1.6.1`, and `Cascade-3#17` BOS Audit](posts/2026-12-25-multi-engine-coverage-update/index.qmd)**
+  - **Hardware & Process Milestones:** `linux-arc-2xb70` doubled to `251.5 GiB` 8-channel ECC RAM; `linux-nv-1x3060-1x5060ti` upgraded to `93.0 GiB` ECC RAM; `linux-nv-2x5060ti-b` upgraded to `93.0 GiB` matched SECDED ECC and passed `memtester` on UTC `2026-12-25` (`12 × 6 GiB` parallel, 1 pass, `72` of `~93 GiB`, `55 min`, `0` errors), lifting its exclusion while keeping prior Dec 13–17 rows **`PROVISIONAL`**.
+  - **Strict Revision-SHA Schema (`v1.1`) & Provenance Boundaries:** Offline, `templates/RECEIPT_SCHEMA.json` and `scripts/leak_guard.py --self-test` enforce `7–40` lowercase hex commit-SHA syntax (or `n/a`), rejecting `"unknown"` and branch names (no network calls). Loaded weights are matched to local download records and/or file SHA-256 checksums. An online Hugging Face lookup only shows a revision exists online — not that we loaded it; `10` of `11` distinct repo+revision pairs currently resolve online, while `ggml-org/Qwen4-35B-A3B-GGUF@139730111990` now returns 404 and is pinned by `sha256` `064e8f1c...`.
+  - **Balanced Coverage:** Summarizes **24 receipts** (`23` hardware/model rows derived from `22` scored ledger directories, plus `1` zero-GPU `macos-arm64-cpu` BOS audit), **28 excluded entries** (with failed/incomplete/contradicting runs called out explicitly), **8 external GitHub actions across 7 targets in 3 repositories**, **2 Hugging Face posts**, **2 held local audits**, and **3 prior-window resolutions**.
+
+## Machine-Readable Data & Templates
+
+- **Summary CSV:** [`data/2026-12-25/lab_coverage_summary.csv`](https://github.com/jds1-ai/Lab-report-2026-12-25/blob/main/data/2026-12-25/lab_coverage_summary.csv)
+- **JSON Receipts:** [`data/2026-12-25/receipts.json`](https://github.com/jds1-ai/Lab-report-2026-12-25/blob/main/data/2026-12-25/receipts.json)
+- **Prior Reports:** [2026-12-22](https://jds1-ai.github.io/Lab-report-2026-12-22/) · [2026-12-15](https://jds1-ai.github.io/Lab-report-2026-12-15/) · [2026-12-06](https://jds1-ai.github.io/Lab-report-2026-12-06/) · [2026-12-04](https://jds1-ai.github.io/Lab-report-2026-12-04/)
+- **GitHub Repository:** <https://github.com/jds1-ai/Lab-report-2026-12-25>
+
+## Attribution
+
+Published by **`jds1-ai`** (owner/orchestrator). Measured, scored, audited, and drafted by the lab's **Claude agents**, **Google Antigravity (AGY) agents**, and **Hermes agents**; reviewed by the account owner before publication.

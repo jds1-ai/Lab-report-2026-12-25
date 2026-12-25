@@ -1,0 +1,55 @@
+---
+title: "<Daily Rollup Title>"
+subtitle: "<Engines, Models, and Platforms Evaluated>"
+date: YYYY-MM-DD
+categories: [benchmarks, inference, quantization, reproducibility]
+description: "<1-2 sentence social/OG summary with key numbers and scope>"
+# image: "./assets/hero-chart.png" # uncomment once hero chart PNG is generated
+---
+
+## 1. Executive Summary & Key Numbers
+
+<Concise <=50-word brief summarizing the day's experiments, primary takeaways, and scope.>
+
+| Hardware ID | Engine & Pin | Model / Quant | Decode c=1 (tok/s) | Prefill 4k / 32k (tok/s) | Quality / Retrieval | Gate Status | Verdict |
+|---|---|---|---|---|---|---|---|
+| `<hardware-id>` | `<engine> @ <commit>` | `<quant>` | `<median [min–max]>` | `<4k / 32k>` | `<N/M golden, 3/3 @32k>` | `PASS` | `CANDIDATE` |
+
+## 2. Provenance & Build Pin Matrix
+
+| Component | Repository / Source | Pinned Revision / Version | Checksum (`sha256`) / Build Flags |
+|---|---|---|---|
+| Model Weights | `<org/repo>` | `<commit_sha>` | `<sha256_prefix>` |
+| Engine A | `<org/engine>` | `<tag_or_commit>` | `<cmake / cuda / sycl / metal flags>` |
+
+## 3. Scored Results by Platform & Engine
+
+### Platform Group A (`<hardware-id>`)
+
+- **Setup**: OS, driver/runtime version, GPU VRAM, host RAM, launch flags.
+- **Cold vs. Warm**: State explicitly whether cold-load passes were separated or discarded.
+- **Observations**: Throughput, spread, memory residency, and correctness/retrieval breakdown (`N/M applicable`, naming any unmeasured sandbox cases).
+
+## 4. Upstream Contributions & Bug Receipts
+
+| Project | Type | Issue / PR | Summary | Outcome |
+|---|---|---|---|---|
+| `<org/repo>` | `Issue Filed` / `Comment` / `PR Receipt` | `[#<num>](https://github.com/<org>/<repo>/issues/<num>)` | `<concise bug or receipt summary>` | `<OPEN / FIXED / VERIFIED>` |
+
+## 5. Build Notes, Gotchas & Discarded Runs
+
+- Document every failed install, governor/clock throttle, silent fallback, checker false negative, or discarded warm-up pass.
+
+## 6. Reproduction Commands & Raw Data
+
+- Machine-readable receipts: [`receipts.json`](../../data/YYYY-MM-DD/receipts.json)
+- Summary CSV: [`summary.csv`](../../data/YYYY-MM-DD/summary.csv)
+
+```bash
+# Sanitized launch command template (repo-relative paths only)
+<engine-binary> --model ./models/<weight-file> --ctx-size 65536
+```
+
+## 7. Attribution
+
+Published by **`jds1-ai`** (owner/orchestrator). Measured, scored, audited, and drafted by the lab's **Claude agents**, **Google Antigravity (AGY) agents**, and **Hermes agents**; reviewed by the account owner before publication.

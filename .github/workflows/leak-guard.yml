@@ -1,0 +1,33 @@
+name: Leak Guard & Data Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install schema validator
+        run: pip install jsonschema
+
+      # Note: Internal hostname/node denylists are NEVER committed to this public repo;
+      # maintainers run LEAK_GUARD_DENYLIST locally before pushing, while CI enforces
+      # built-in regex patterns, positive-control self-tests, and RECEIPT_SCHEMA.json.
+      - name: Run leak-guard self-test and repository validation
+        run: |
+          python3 scripts/leak_guard.py --self-test
+          python3 scripts/leak_guard.py .

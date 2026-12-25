@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public Inference Research Receipt (v1.1 strict revision SHAs)",
+  "type": "object",
+  "required": [
+    "date",
+    "model",
+    "engine",
+    "hardware",
+    "metrics",
+    "quality",
+    "gate_status",
+    "verdict"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "model": {
+      "type": "object",
+      "required": ["hf_repo", "revision", "quant"],
+      "properties": {
+        "hf_repo": { "type": "string" },
+        "revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{7,40}|n/a)$"
+        },
+        "quant": { "type": "string" },
+        "size_bytes": { "type": ["integer", "null"] },
+        "sha256": { "type": ["string", "null"] }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": ["name", "repo", "commit_or_version", "backend", "spec_mode"],
+      "properties": {
+        "name": { "type": "string" },
+        "repo": { "type": "string" },
+        "commit_or_version": { "type": "string" },
+        "backend": { "type": "string" },
+        "spec_mode": { "type": "string" }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": ["id", "os", "gpus", "driver_or_runtime"],
+      "properties": {
+        "id": { "type": "string" },
+        "os": { "type": "string" },
+        "gpus": { "type": "string" },
+        "driver_or_runtime": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "decode_c1_tps": { "type": ["number", "null"] },
+        "decode_min_tps": { "type": ["number", "null"] },
+        "decode_max_tps": { "type": ["number", "null"] },
+        "decode_spread_pct": { "type": ["number", "null"] },
+        "prefill_4k_tps": { "type": ["number", "null"] },
+        "prefill_32k_tps": { "type": ["number", "null"] },
+        "long_decode_32k_tps": { "type": ["number", "null"] },
+        "vram_mib": { "type": ["string", "number", "null"] }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "golden_passed": { "type": ["integer", "null"] },
+        "golden_total": { "type": ["integer", "null"] },
+        "unmeasured": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "retrieval_32k": { "type": ["string", "null"] },
+        "thinking_state": {
+          "type": ["string", "null"],
+          "enum": ["off_verified", "on_default", "unmeasured", null]
+        }
+      }
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "PROVISIONAL", "INVALID", "UNMEASURED", "UNRESOLVED"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "CONTROL",
+        "CANDIDATE",
+        "NET_WIN",
+        "NET_LOSS",
+        "NON_SEAT_ELASTIC",
+        "DISQUALIFIED_CAPACITY",
+        "DIAGNOSTIC"
+      ]
+    },
+    "notes": { "type": "string" }
+  }
+}

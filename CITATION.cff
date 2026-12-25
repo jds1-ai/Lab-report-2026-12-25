@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Published by jds1-ai (owner/orchestrator) with Claude agents, Google Antigravity (AGY) agents, and Hermes agents. If you use these benchmark receipts, methodology templates, or findings, please cite this repository."
+title: "Lab-report-2026-12-25: Public Shared Lab Notes & Multi-Engine Inference Benchmarks"
+version: "2026.12.25"
+date-released: "2026-12-25"
+type: dataset
+authors:
+  - name: "jds1-ai"
+repository-code: "https://github.com/jds1-ai/Lab-report-2026-12-25"
+url: "https://jds1-ai.github.io/Lab-report-2026-12-25/"
+license: MIT
+keywords:
+  - llm-inference
+  - benchmarking
+  - quantization
+  - reproducibility
+  - cuda
+  - intel-arc
+  - sycl
+  - muse-glimmer
+  - nemochonk
+  - glm-5.3-flash
+  - qwen4
+  - deepseek-v4.1-flash
+  - xe-serve
+  - b-line
+  - strata
+  - basalt
+  - llama.cpp
+  - dgx-spark

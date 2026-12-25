@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - posts/**/*.qmd
+
+website:
+  title: "Lab-report-2026-12-25"
+  description: "Reproducible research rollups, multi-engine LLM inference benchmarks, determinism audits, and upstream hardware receipts."
+  site-url: "https://jds1-ai.github.io/Lab-report-2026-12-25/"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "2026-12-25 Report"
+        href: posts/2026-12-25-multi-engine-coverage-update/index.qmd
+      - text: "Receipts (JSON)"
+        href: https://github.com/jds1-ai/Lab-report-2026-12-25/blob/main/data/2026-12-25/receipts.json
+      - text: "Prior Report (12-22)"
+        href: https://jds1-ai.github.io/Lab-report-2026-12-22/
+      - text: "GitHub"
+        href: https://github.com/jds1-ai/Lab-report-2026-12-25
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    code-copy: true
